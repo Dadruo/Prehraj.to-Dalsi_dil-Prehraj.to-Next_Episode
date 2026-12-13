@@ -4,7 +4,7 @@
 
 # Přehraj.to – Další díl
 
-**Prehraj.to Next Episode** · Chrome extension · v1.2.0
+**Prehraj.to Next Episode** · Chrome extension · v1.3.0
 
 [🇨🇿 Česky](#-česky) · [🇬🇧 English](#-english)
 
@@ -14,8 +14,9 @@
 
 ## 🇨🇿 Česky
 
-Rozšíření do Chromu, které na **Přehraj.to** přidá tlačítka **◀ Předchozí díl**, **Další díl ▶** a **Odkaz na video ↗**.
+Rozšíření do Chromu, které na **Přehraj.to** přidá tlačítka **◀ Předchozí díl**, **Další díl ▶**, **Další film ▶** a **Odkaz na video ↗**.
 Další díl najde samo, i přes konec série, a vybere verzi ve stejném jazyce a dabingu.
+Umí i **automaticky přehrát další díl**, když ten aktuální skončí. Vše se zapíná a vypíná v menu rozšíření.
 
 ### 📦 Instalace
 
@@ -24,6 +25,7 @@ Další díl najde samo, i přes konec série, a vybere verzi ve stejném jazyce
 3. Vpravo nahoře zapni **Režim pro vývojáře**.
 4. Klikni na **Načíst rozbalené** a vyber složku **`prehrajto-dalsi-dil`** (tu, kde je `manifest.json`).
 5. Obnov stránku Přehraj.to (**F5**).
+6. Rozšíření si připni (ikona 🧩 v liště → špendlík), ať máš menu po ruce.
 
 > 💡 **Aktualizace:** starou verzi nejdřív v `chrome://extensions` odstraň a pak načti novou složku.
 
@@ -33,20 +35,32 @@ Další díl najde samo, i přes konec série, a vybere verzi ve stejném jazyce
 |---|---|
 | **Další díl ▶** | Najde další díl. Když chybí, zkusí o jeden dál. Na konci série skočí na 1. díl další série. |
 | **◀ Předchozí díl** | Jde o díl zpět. U 1. dílu najde poslední díl předchozí série. |
+| **Další film ▶** | U filmů o více dílech najde další díl: `Shrek` → `Shrek 2`, `… část 1` → `… část 2`, `Rocky II` → `Rocky III`. |
 | **Odkaz na video ↗** | Otevře v nové kartě přímý odkaz na soubor videa (funguje i u filmů). |
+
+### ⚙️ Menu
+
+Klikni na ikonu rozšíření v liště Chromu:
+
+- **Přepínače tlačítek**: Předchozí díl, Další díl, Další film, Odkaz na video. Změna se projeví hned.
+- **Automaticky přehrát další díl** (výchozí vypnuto): po skončení dílu odpočet 5 s (**Přehrát hned** / **Zrušit**), pak přejde na další díl a sám ho spustí. Když Chrome nepovolí zvuk, spustí video ztlumeně s tlačítkem **🔊 Zapnout zvuk**.
 
 - Z více nahraných verzí vybere tu nejpodobnější (jazyk CZ/SK, dabing, uploader).
 - Na celé obrazovce jsou tlačítka schovaná.
 - Když další díl neexistuje, ukáže hlášku, co všechno zkoušelo.
 
 **Rozpoznávané zápisy:** `S01E02`, `s1e2`, `S01 E02`, `S01.E02`, `01x02`, `1x2`, `S01E01E02`, `Season 1 Episode 2`, `1. série 2. díl`, `série 1 díl 2`
+**Filmy:** `Název 2`, `Název II`, `Název část 2`, `Název Část druhá`, `Název Part 2`, `Název 2. díl`, `Název Vol. 2`
+
+Podrobný návod: [NAVOD.md](prehrajto-dalsi-dil/NAVOD.md)
 
 ---
 
 ## 🇬🇧 English
 
-A Chrome extension that adds **◀ Previous episode**, **Next episode ▶** and **Video link ↗** buttons to **Prehraj.to**.
+A Chrome extension that adds **◀ Previous episode**, **Next episode ▶**, **Next movie ▶** and **Video link ↗** buttons to **Prehraj.to**.
 It finds the next episode on its own, even across seasons, and picks the upload with the same language and dubbing.
+It can also **autoplay the next episode** when the current one ends. Everything is switched on and off in the extension menu.
 
 ### 📦 Installation
 
@@ -55,6 +69,7 @@ It finds the next episode on its own, even across seasons, and picks the upload 
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the **`prehrajto-dalsi-dil`** folder (the one containing `manifest.json`).
 5. Reload the Prehraj.to page (**F5**).
+6. Pin the extension (🧩 icon in the toolbar → pin) to keep the menu at hand.
 
 > 💡 **Updating:** remove the old version in `chrome://extensions` first, then load the new folder.
 
@@ -64,10 +79,19 @@ It finds the next episode on its own, even across seasons, and picks the upload 
 |---|---|
 | **Next episode ▶** | Finds the next episode. If it's missing, tries one further. At the end of a season, jumps to episode 1 of the next season. |
 | **◀ Previous episode** | Goes one episode back. From episode 1, finds the last episode of the previous season. |
+| **Next movie ▶** | For multi-part movies, finds the next part: `Shrek` → `Shrek 2`, `… part 1` → `… part 2`, `Rocky II` → `Rocky III`. |
 | **Video link ↗** | Opens the direct video file link in a new tab (works for movies too). |
+
+### ⚙️ Menu
+
+Click the extension icon in the Chrome toolbar:
+
+- **Button toggles**: Previous episode, Next episode, Next movie, Video link. Changes apply instantly.
+- **Autoplay next episode** (off by default): when an episode ends, a 5 s countdown (**Play now** / **Cancel**), then it opens the next episode and starts it. If Chrome blocks sound, it starts muted with an **🔊 Unmute** button.
 
 - Picks the most similar upload (CZ/SK language, dubbing, uploader).
 - Buttons are hidden in fullscreen.
 - If there's no next episode, it shows a message listing what it tried.
 
 **Recognized formats:** `S01E02`, `s1e2`, `S01 E02`, `S01.E02`, `01x02`, `1x2`, `S01E01E02`, `Season 1 Episode 2`, `1. série 2. díl`, `série 1 díl 2`
+**Movies:** `Title 2`, `Title II`, `Title část 2`, `Title Část druhá`, `Title Part 2`, `Title 2. díl`, `Title Vol. 2`
