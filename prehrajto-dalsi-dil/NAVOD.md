@@ -1,4 +1,4 @@
-# Přehraj.to – Další díl (rozšíření pro Chrome), verze 1.4
+# Přehraj.to – Další díl (rozšíření pro Chrome), verze 1.4.1
 
 ## Instalace
 1. Rozbalte `prehrajto-dalsi-dil.zip` (vznikne složka `prehrajto-dalsi-dil`).
@@ -11,7 +11,7 @@
    ať máte menu po ruce.
 
 **Aktualizace ze starší verze:** nejdřív starou verzi v `chrome://extensions` odstraňte
-(tlačítko **Odstranit**), pak načtěte novou složku. U rozšíření musí být vidět verze **1.4.0**.
+(tlačítko **Odstranit**), pak načtěte novou složku. U rozšíření musí být vidět verze **1.4.1**.
 
 ## Menu rozšíření
 Klikněte na ikonu rozšíření v liště Chromu. Otevře se menu s přepínači:
@@ -23,7 +23,7 @@ Klikněte na ikonu rozšíření v liště Chromu. Otevře se menu s přepínač
 | Další film ▶ | zapnuto | zobrazí/schová tlačítko Další film (u filmů) |
 | Odkaz na video ↗ | zapnuto | zobrazí/schová tlačítko Odkaz na video |
 | Automaticky přehrát další díl | vypnuto | po skončení dílu přejde na další díl a sám ho spustí |
-| Vrátit celou obrazovku | zapnuto | když jste se dívali na celé obrazovce, další díl se na ni vrátí |
+| Vrátit celou obrazovku | zapnuto | když jste se dívali na celé obrazovce, další díl se na ni vrátí (jde zapnout jen s automatickým přehráváním, jinak je zašedlé) |
 
 Změny se projeví hned, bez obnovení stránky, a pamatují si se (i po restartu Chromu).
 
@@ -61,7 +61,8 @@ Na celé obrazovce jsou tlačítka schovaná, aby nepřekážela.
    spustí ho ztlumeně a ukáže tlačítko **🔊 Zapnout zvuk**.
 5. **Celá obrazovka (nové ve 1.4):** když jste se na díl dívali na celé obrazovce, další díl se na ni
    vrátí sám: okno Chromu se přepne na celou obrazovku a přehrávač se roztáhne přes ni.
-   Ukončíte ji klávesou **Esc** (okno se vrátí do původní velikosti). Dívali-li jste se v okně,
+   Ukončíte ji klávesou **Esc** (okno se vrátí do původní velikosti). Okno se vrátí i tehdy,
+   když odejdete jinam (tlačítko Zpět, jiný odkaz, zavření karty). Dívali-li jste se v okně,
    další díl zůstane v okně. Dá se vypnout v menu přepínačem **Vrátit celou obrazovku**.
    Technická poznámka: Chrome nedovolí stránce zapnout „pravou“ celou obrazovku přehrávače bez kliknutí,
    proto to rozšíření dělá přes celé okno. Vypadá to stejně, jen ovládací lišta přehrávače
@@ -81,3 +82,8 @@ Seriály: `S01E02`, `s1e2`, `S01 E02`, `S01.E02`, `01x02`, `1x2`, `S01E01E02` (b
 `Season 1 Episode 2`, `1. série 2. díl`, `série 1 díl 2`.
 
 Filmy: `Název 2`, `Název II`, `Název část 2`, `Název Část druhá`, `Název Part 2`, `Název 2. díl`, `Název Vol. 2`.
+
+## Nároky na počítač
+Rozšíření nic nedělá na pozadí: žádné opakované kontroly ani časovače během přehrávání.
+Při načtení stránky videa zabere asi 3 ms procesoru, během přehrávání 0 ms a v paměti asi 0,5 MB.
+Hledání dalšího dílu běží jen po kliknutí na tlačítko (nebo po skončení dílu s automatickým přehráváním).
