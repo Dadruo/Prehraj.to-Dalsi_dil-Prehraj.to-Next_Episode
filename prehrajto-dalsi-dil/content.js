@@ -8,6 +8,7 @@
  * Předchozí díl: E-1 -> E-2 -> (u 1. dílu) poslední díl předchozí série -> hláška „není“
  * Další film:    stejný název s číslem o 1 vyšším (Shrek -> Shrek 2) -> vyhledávání s hláškou „není“
  * Autoplay:      po skončení dílu odpočet 5 s, pak Další díl a na nové stránce se video samo spustí
+ *                a když se koukalo na celé obrazovce, přehrávač se na ni vrátí (viz enterPseudoFs)
  *
  * Hledání běží na pozadí přes fetch. Když Přehraj.to na pozadí nevrátí platnou
  * stránku výsledků (ochrana proti robotům, výpadek), rozšíření přejde na skutečnou
@@ -24,7 +25,7 @@
   const COUNTDOWN_SECONDS = 5;
   const MIN_EPISODE_SECONDS = 120; // kratší videa (reklamy) autoplay nespouští
   // Výchozí nastavení (stejné jako v popup.js).
-  const DEFAULTS = { showPrev: true, showNext: true, showFilm: true, showLink: true, autoplay: false };
+  const DEFAULTS = { showPrev: true, showNext: true, showFilm: true, showLink: true, autoplay: false, keepFullscreen: true };
   const code = (s, e) => `S${P.pad(s)}E${P.pad(e)}`;
   const log = (...a) => console.log('[Další díl]', ...a);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -34,6 +35,7 @@
   let movie = null; // rozpoznaný film (když video není díl seriálu)
   let settings = { ...DEFAULTS };
   let countdown = null; // běžící odpočet automatického přehrání
+  let pseudoFs = false; // přehrávač roztažený přes celou obrazovku rozšířením
 
   showPendingNotice();
 
@@ -65,6 +67,8 @@
     const onFs = () => {
       const fs = document.fullscreenElement || document.webkitFullscreenElement;
       ui.box.classList.toggle('pdd-hidden', !!fs);
+      // Odchod ze skutečné celé obrazovky (Esc) ukončí i tu naši.
+      if (!fs && pseudoFs) exitPseudoFs();
     };
     document.addEventListener('fullscreenchange', onFs);
     document.addEventListener('webkitfullscreenchange', onFs);
@@ -73,8 +77,15 @@
       // Událost „ended“ nebublá, ale zachytávací posluchač na dokumentu ji uvidí.
       document.addEventListener('ended', onVideoEnded, true);
     }
-    // Sem nás poslalo automatické přehrávání z předchozího dílu: spustíme video.
-    if (consumeAutoplay() && settings.autoplay) autoPlay();
+    // Sem nás poslalo automatické přehrávání z předchozího dílu: spustíme video
+    // a když se koukalo na celé obrazovce, vrátíme ji.
+    const ap = consumeAutoplay();
+    if (ap && settings.autoplay) {
+      if (ap.fs && settings.keepFullscreen) enterPseudoFs();
+      autoPlay();
+    } else if (ap && ap.fs) {
+      windowFullscreen(false);
+    }
   }
 
   // --- Nastavení (menu rozšíření) -----------------------------------------
@@ -161,8 +172,9 @@
     const render = () => (text.textContent = `Další díl (${code(S, E + 1)}) se spustí za ${left} s`);
     const go = () => {
       cancelCountdown();
+      const fs = !!(document.fullscreenElement || document.webkitFullscreenElement) || pseudoFs;
       try {
-        sessionStorage.setItem(AUTOPLAY_KEY, JSON.stringify({ time: Date.now() }));
+        sessionStorage.setItem(AUTOPLAY_KEY, JSON.stringify({ time: Date.now(), fs: fs && settings.keepFullscreen }));
       } catch (_) {}
       start('next');
     };
@@ -196,19 +208,73 @@
     return fs && fs.tagName !== 'VIDEO' ? fs : document.body;
   }
 
-  function consumeAutoplay() {
+  function readAutoplay() {
     let data = null;
     try {
       data = JSON.parse(sessionStorage.getItem(AUTOPLAY_KEY) || 'null');
-    } catch (_) {}
-    clearAutoplay();
-    return !!(data && Date.now() - data.time < TASK_MAX_AGE);
-  }
-
-  function clearAutoplay() {
-    try {
       sessionStorage.removeItem(AUTOPLAY_KEY);
     } catch (_) {}
+    return data;
+  }
+
+  // Na stránce dalšího dílu: vrátí údaje z předchozího dílu ({ time, fs }) nebo null.
+  function consumeAutoplay() {
+    const data = readAutoplay();
+    return data && Date.now() - data.time < TASK_MAX_AGE ? data : null;
+  }
+
+  // Automatický přechod se nepovedl: zrušíme ho (a vrátíme okno z celé obrazovky).
+  function clearAutoplay() {
+    const data = readAutoplay();
+    if (data && data.fs) windowFullscreen(false);
+  }
+
+  // --- Celá obrazovka po automatickém přechodu ----------------------------
+  // Chrome nedovolí stránce zapnout celou obrazovku bez kliknutí. Proto:
+  // 1) rozšíření přepne celé okno Chromu na celou obrazovku (background.js),
+  // 2) přehrávač se roztáhne přes celé okno (třída pdd-fs-player).
+  // Výsledek vypadá jako celá obrazovka; Esc ji ukončí a vrátí okno do původního stavu.
+
+  function windowFullscreen(on) {
+    try {
+      chrome.runtime.sendMessage({ type: 'pdd-window-fullscreen', on }, () => void chrome.runtime.lastError);
+    } catch (_) {}
+  }
+
+  function playerContainer() {
+    const v = findVideo();
+    return document.querySelector('#content_video') || (v && v.closest('.video-js')) || v;
+  }
+
+  function enterPseudoFs() {
+    const player = playerContainer();
+    if (!player) return;
+    pseudoFs = true;
+    player.classList.add('pdd-fs-player');
+    document.documentElement.classList.add('pdd-pseudo-fs');
+    windowFullscreen(true);
+    document.addEventListener('keydown', onPseudoKey, true);
+    const hint = document.createElement('div');
+    hint.id = 'prehrajto-dalsi-dil-fs-hint';
+    hint.className = 'pdd-toast';
+    hint.textContent = 'Celá obrazovka vrácena. Ukončíte ji klávesou Esc.';
+    document.body.appendChild(hint);
+    setTimeout(() => hint.remove(), 4000);
+  }
+
+  function onPseudoKey(e) {
+    if (e.key === 'Escape' && !document.fullscreenElement) exitPseudoFs();
+  }
+
+  function exitPseudoFs() {
+    if (!pseudoFs) return;
+    pseudoFs = false;
+    document.querySelectorAll('.pdd-fs-player').forEach((el) => el.classList.remove('pdd-fs-player'));
+    document.documentElement.classList.remove('pdd-pseudo-fs');
+    document.removeEventListener('keydown', onPseudoKey, true);
+    const hint = document.getElementById('prehrajto-dalsi-dil-fs-hint');
+    if (hint) hint.remove();
+    windowFullscreen(false);
   }
 
   function findVideo() {

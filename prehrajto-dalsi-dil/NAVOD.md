@@ -1,7 +1,8 @@
-# Přehraj.to – Další díl (rozšíření pro Chrome), verze 1.3
+# Přehraj.to – Další díl (rozšíření pro Chrome), verze 1.4
 
 ## Instalace
 1. Rozbalte `prehrajto-dalsi-dil.zip` (vznikne složka `prehrajto-dalsi-dil`).
+   Z GitHubu: zelené tlačítko **Code → Download ZIP**, rozbalit, uvnitř je složka `prehrajto-dalsi-dil`.
 2. V Chromu otevřete adresu `chrome://extensions`.
 3. Vpravo nahoře zapněte **Režim pro vývojáře**.
 4. Klikněte na **Načíst rozbalené** a vyberte složku `prehrajto-dalsi-dil` (tu, ve které je `manifest.json`).
@@ -10,9 +11,9 @@
    ať máte menu po ruce.
 
 **Aktualizace ze starší verze:** nejdřív starou verzi v `chrome://extensions` odstraňte
-(tlačítko **Odstranit**), pak načtěte novou složku. U rozšíření musí být vidět verze **1.3.0**.
+(tlačítko **Odstranit**), pak načtěte novou složku. U rozšíření musí být vidět verze **1.4.0**.
 
-## Menu rozšíření (nové ve 1.3)
+## Menu rozšíření
 Klikněte na ikonu rozšíření v liště Chromu. Otevře se menu s přepínači:
 
 | Přepínač | Výchozí | Co dělá |
@@ -22,6 +23,7 @@ Klikněte na ikonu rozšíření v liště Chromu. Otevře se menu s přepínač
 | Další film ▶ | zapnuto | zobrazí/schová tlačítko Další film (u filmů) |
 | Odkaz na video ↗ | zapnuto | zobrazí/schová tlačítko Odkaz na video |
 | Automaticky přehrát další díl | vypnuto | po skončení dílu přejde na další díl a sám ho spustí |
+| Vrátit celou obrazovku | zapnuto | když jste se dívali na celé obrazovce, další díl se na ni vrátí |
 
 Změny se projeví hned, bez obnovení stránky, a pamatují si se (i po restartu Chromu).
 
@@ -57,8 +59,13 @@ Na celé obrazovce jsou tlačítka schovaná, aby nepřekážela.
 3. Funguje jen u dílů seriálů, ne u filmů. Krátká videa (reklamy pod 2 minuty) ignoruje.
 4. Když Chrome nepovolí spustit video se zvukem (stává se, pokud jste na stránce ještě nic neklikli),
    spustí ho ztlumeně a ukáže tlačítko **🔊 Zapnout zvuk**.
-5. Celá obrazovka: Chrome nedovolí rozšíření zapnout celou obrazovku samo, takže další díl
-   se spustí v okně. Na celou obrazovku ho přepněte tlačítkem v přehrávači.
+5. **Celá obrazovka (nové ve 1.4):** když jste se na díl dívali na celé obrazovce, další díl se na ni
+   vrátí sám: okno Chromu se přepne na celou obrazovku a přehrávač se roztáhne přes ni.
+   Ukončíte ji klávesou **Esc** (okno se vrátí do původní velikosti). Dívali-li jste se v okně,
+   další díl zůstane v okně. Dá se vypnout v menu přepínačem **Vrátit celou obrazovku**.
+   Technická poznámka: Chrome nedovolí stránce zapnout „pravou“ celou obrazovku přehrávače bez kliknutí,
+   proto to rozšíření dělá přes celé okno. Vypadá to stejně, jen ovládací lišta přehrávače
+   ukazuje ikonu „zapnout celou obrazovku“; kliknutí na ni přepne do pravé celé obrazovky a Esc ukončí obojí.
 
 **Odkaz na video ↗** otevře v nové kartě přímý odkaz na soubor videa aktuálního dílu
 (adresa z přehrávače, `src` prvku `<video>`). Je vidět u každého videa, i u filmů.
