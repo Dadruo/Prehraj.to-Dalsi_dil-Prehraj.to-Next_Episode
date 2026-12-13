@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <title>Přehraj.to – Další díl</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="32" height="32" alt="">
+    <div>
+      <h1>Přehraj.to – Další díl</h1>
+      <div class="version" id="version"></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Tlačítka na stránce</h2>
+    <label class="opt">
+      <span class="txt"><b>◀ Předchozí díl</b><small>U seriálů skok o díl zpět</small></span>
+      <input type="checkbox" data-key="showPrev"><span class="sw"></span>
+    </label>
+    <label class="opt">
+      <span class="txt"><b>Další díl ▶</b><small>U seriálů skok na další díl, i přes konec série</small></span>
+      <input type="checkbox" data-key="showNext"><span class="sw"></span>
+    </label>
+    <label class="opt">
+      <span class="txt"><b>Další film ▶</b><small>U filmů o více dílech (Shrek → Shrek 2)</small></span>
+      <input type="checkbox" data-key="showFilm"><span class="sw"></span>
+    </label>
+    <label class="opt">
+      <span class="txt"><b>Odkaz na video ↗</b><small>Přímý odkaz na soubor videa</small></span>
+      <input type="checkbox" data-key="showLink"><span class="sw"></span>
+    </label>
+  </section>
+
+  <section>
+    <h2>Přehrávání</h2>
+    <label class="opt">
+      <span class="txt"><b>Automaticky přehrát další díl</b><small>Po skončení dílu za 5 s přejde na další díl a sám ho spustí</small></span>
+      <input type="checkbox" data-key="autoplay"><span class="sw"></span>
+    </label>
+  </section>
+
+  <footer id="status">Změny se projeví hned, bez obnovení stránky.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

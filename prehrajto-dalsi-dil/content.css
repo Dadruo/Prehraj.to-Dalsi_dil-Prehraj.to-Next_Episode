@@ -1,0 +1,109 @@
+#prehrajto-dalsi-dil-box {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+#prehrajto-dalsi-dil-box .pdd-row { display: flex; gap: 10px; }
+#prehrajto-dalsi-dil-box .pdd-row .pdd-btn { flex: 1 1 auto; }
+/* Na celé obrazovce schované */
+#prehrajto-dalsi-dil-box.pdd-hidden, :fullscreen #prehrajto-dalsi-dil-box { display: none !important; }
+#prehrajto-dalsi-dil-box .pdd-link {
+  justify-content: center;
+  padding: 8px 16px;
+  background: #1f1f1f;
+  border: 1px solid #555;
+  font-size: 14px;
+}
+#prehrajto-dalsi-dil-box .pdd-link:hover { background: #333; }
+
+#prehrajto-dalsi-dil-box .pdd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  font: 600 16px/1.2 "Open Sans", Arial, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  opacity: 0.92;
+  transition: opacity 0.15s, transform 0.15s, background 0.15s;
+}
+#prehrajto-dalsi-dil-box .pdd-next { background: #d9232d; }
+#prehrajto-dalsi-dil-box .pdd-next:hover { background: #b81c25; }
+#prehrajto-dalsi-dil-box .pdd-prev { background: #3a3a3a; }
+#prehrajto-dalsi-dil-box .pdd-prev:hover { background: #4a4a4a; }
+#prehrajto-dalsi-dil-box .pdd-btn:hover { opacity: 1; transform: translateY(-1px); }
+#prehrajto-dalsi-dil-box .pdd-sub { font-weight: 400; font-size: 13px; opacity: 0.85; }
+#prehrajto-dalsi-dil-box .pdd-sub:empty { display: none; }
+#prehrajto-dalsi-dil-box .pdd-arrow { font-size: 14px; }
+
+.pdd-toast {
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  max-width: 90vw;
+  padding: 14px 44px 14px 18px;
+  border-radius: 8px;
+  background: #2b2b2b;
+  border: 2px solid #d9232d;
+  color: #fff;
+  font: 15px/1.4 "Open Sans", Arial, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+#prehrajto-dalsi-dil-status { border-color: #777; padding-right: 18px; }
+.pdd-toast .pdd-detail { margin-top: 6px; font-size: 12px; opacity: 0.7; }
+.pdd-toast .pdd-close {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  #prehrajto-dalsi-dil-box { right: 8px; bottom: 8px; left: 8px; }
+  #prehrajto-dalsi-dil-box .pdd-btn { padding: 10px 10px; font-size: 14px; }
+}
+
+/* Vypnuté v menu rozšíření */
+#prehrajto-dalsi-dil-box.pdd-off,
+#prehrajto-dalsi-dil-box .pdd-off { display: none !important; }
+
+/* Odpočet automatického přehrání a výzva k zapnutí zvuku */
+.pdd-toast.pdd-countdown {
+  top: auto;
+  bottom: 96px;
+  padding: 14px 18px;
+  text-align: center;
+  font-size: 16px;
+}
+.pdd-countdown .pdd-countdown-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.pdd-countdown .pdd-cd-btn {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font: 600 14px/1.2 "Open Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+.pdd-countdown .pdd-cd-go { background: #d9232d; }
+.pdd-countdown .pdd-cd-go:hover { background: #b81c25; }
+.pdd-countdown .pdd-cd-cancel { background: #3a3a3a; }
+.pdd-countdown .pdd-cd-cancel:hover { background: #4a4a4a; }
