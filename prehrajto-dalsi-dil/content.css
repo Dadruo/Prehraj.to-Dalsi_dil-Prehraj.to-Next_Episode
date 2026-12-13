@@ -107,3 +107,25 @@
 .pdd-countdown .pdd-cd-go:hover { background: #b81c25; }
 .pdd-countdown .pdd-cd-cancel { background: #3a3a3a; }
 .pdd-countdown .pdd-cd-cancel:hover { background: #4a4a4a; }
+
+/* Celá obrazovka vrácená po automatickém přechodu na další díl */
+html.pdd-pseudo-fs,
+html.pdd-pseudo-fs body { overflow: hidden !important; }
+html.pdd-pseudo-fs #prehrajto-dalsi-dil-box { display: none !important; }
+.pdd-fs-player {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 2147483646 !important;
+  background: #000 !important;
+}
+.pdd-fs-player video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}

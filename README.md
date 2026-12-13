@@ -4,7 +4,7 @@
 
 # Přehraj.to – Další díl
 
-**Prehraj.to Next Episode** · Chrome extension · v1.3.0
+**Prehraj.to Next Episode** · Chrome extension · v1.4.0
 
 [🇨🇿 Česky](#-česky) · [🇬🇧 English](#-english)
 
@@ -20,7 +20,7 @@ Umí i **automaticky přehrát další díl**, když ten aktuální skončí. V�
 
 ### 📦 Instalace
 
-1. Stáhni a rozbal **`prehrajto-dalsi-dil.zip`**.
+1. Na GitHubu klikni na zelené tlačítko **Code → Download ZIP** a stažený soubor rozbal.
 2. V Chromu otevři **`chrome://extensions`**.
 3. Vpravo nahoře zapni **Režim pro vývojáře**.
 4. Klikni na **Načíst rozbalené** a vyber složku **`prehrajto-dalsi-dil`** (tu, kde je `manifest.json`).
@@ -44,6 +44,7 @@ Klikni na ikonu rozšíření v liště Chromu:
 
 - **Přepínače tlačítek**: Předchozí díl, Další díl, Další film, Odkaz na video. Změna se projeví hned.
 - **Automaticky přehrát další díl** (výchozí vypnuto): po skončení dílu odpočet 5 s (**Přehrát hned** / **Zrušit**), pak přejde na další díl a sám ho spustí. Když Chrome nepovolí zvuk, spustí video ztlumeně s tlačítkem **🔊 Zapnout zvuk**.
+- **Vrátit celou obrazovku** (výchozí zapnuto): když ses díval na celé obrazovce, další díl se na ni vrátí. Ukončíš ji klávesou **Esc**.
 
 - Z více nahraných verzí vybere tu nejpodobnější (jazyk CZ/SK, dabing, uploader).
 - Na celé obrazovce jsou tlačítka schovaná.
@@ -64,7 +65,7 @@ It can also **autoplay the next episode** when the current one ends. Everything 
 
 ### 📦 Installation
 
-1. Download and unzip **`prehrajto-dalsi-dil.zip`**.
+1. On GitHub, click the green **Code → Download ZIP** button and unzip the file.
 2. In Chrome, open **`chrome://extensions`**.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the **`prehrajto-dalsi-dil`** folder (the one containing `manifest.json`).
@@ -88,6 +89,7 @@ Click the extension icon in the Chrome toolbar:
 
 - **Button toggles**: Previous episode, Next episode, Next movie, Video link. Changes apply instantly.
 - **Autoplay next episode** (off by default): when an episode ends, a 5 s countdown (**Play now** / **Cancel**), then it opens the next episode and starts it. If Chrome blocks sound, it starts muted with an **🔊 Unmute** button.
+- **Restore fullscreen** (on by default): if you were watching fullscreen, the next episode goes fullscreen again. Press **Esc** to leave.
 
 - Picks the most similar upload (CZ/SK language, dubbing, uploader).
 - Buttons are hidden in fullscreen.
