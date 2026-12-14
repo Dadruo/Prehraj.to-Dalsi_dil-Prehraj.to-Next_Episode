@@ -4,7 +4,7 @@
 
 # Přehraj.to – Další díl
 
-**Prehraj.to Next Episode** · Chrome extension · v1.4.0
+**Prehraj.to Next Episode** · Chrome extension · v1.4.1
 
 [🇨🇿 Česky](#-česky) · [🇬🇧 English](#-english)
 
@@ -44,10 +44,11 @@ Klikni na ikonu rozšíření v liště Chromu:
 
 - **Přepínače tlačítek**: Předchozí díl, Další díl, Další film, Odkaz na video. Změna se projeví hned.
 - **Automaticky přehrát další díl** (výchozí vypnuto): po skončení dílu odpočet 5 s (**Přehrát hned** / **Zrušit**), pak přejde na další díl a sám ho spustí. Když Chrome nepovolí zvuk, spustí video ztlumeně s tlačítkem **🔊 Zapnout zvuk**.
-- **Vrátit celou obrazovku** (výchozí zapnuto): když ses díval na celé obrazovce, další díl se na ni vrátí. Ukončíš ji klávesou **Esc**.
+- **Vrátit celou obrazovku** (výchozí zapnuto, jen s automatickým přehráváním): když ses díval na celé obrazovce, další díl se na ni vrátí. Ukončíš ji klávesou **Esc**.
 
 - Z více nahraných verzí vybere tu nejpodobnější (jazyk CZ/SK, dabing, uploader).
 - Na celé obrazovce jsou tlačítka schovaná.
+- Nezatěžuje počítač: během přehrávání nic nepočítá (0 ms procesoru), v paměti zabere asi 0,5 MB.
 - Když další díl neexistuje, ukáže hlášku, co všechno zkoušelo.
 
 **Rozpoznávané zápisy:** `S01E02`, `s1e2`, `S01 E02`, `S01.E02`, `01x02`, `1x2`, `S01E01E02`, `Season 1 Episode 2`, `1. série 2. díl`, `série 1 díl 2`

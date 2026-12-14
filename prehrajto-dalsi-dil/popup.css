@@ -63,6 +63,10 @@ section .opt:last-child { border-bottom: 0; }
 .opt input:checked + .sw { background: #d9232d; }
 .opt input:checked + .sw::after { transform: translateX(16px); }
 .opt input:focus-visible + .sw { outline: 2px solid #fff; outline-offset: 2px; }
+/* Podvolba, která má smysl jen se zapnutou nadřazenou volbou */
+.opt.sub { padding-left: 14px; border-left: 2px solid #3a3a3a; margin-left: 2px; }
+.opt.disabled { opacity: 0.4; cursor: not-allowed; }
+.opt.disabled .sw { filter: grayscale(1); }
 footer {
   padding: 10px 16px 12px;
   font-size: 12px;

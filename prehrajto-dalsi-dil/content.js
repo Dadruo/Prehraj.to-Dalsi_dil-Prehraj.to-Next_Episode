@@ -21,6 +21,7 @@
   const TASK_KEY = 'prehrajto-dalsi-dil-task';
   const NOTICE_KEY = 'prehrajto-dalsi-dil-notice';
   const AUTOPLAY_KEY = 'prehrajto-dalsi-dil-autoplay';
+  const WINFS_KEY = 'prehrajto-dalsi-dil-window-fs'; // okno je na celé obrazovce kvůli nám
   const TASK_MAX_AGE = 3 * 60 * 1000;
   const COUNTDOWN_SECONDS = 5;
   const MIN_EPISODE_SECONDS = 120; // kratší videa (reklamy) autoplay nespouští
@@ -48,7 +49,11 @@
   if (pendingTask) clearTask();
 
   const title = getVideoTitle();
-  if (!title) return; // nejsme na stránce videa
+  if (!title) {
+    // Nejsme na stránce videa (např. návrat zpět z celé obrazovky): vrátíme okno.
+    releaseWindowFs();
+    return;
+  }
   current = P.parseTitle(title); // null = video není díl seriálu (např. film)
   if (!current) movie = P.parseMovie(title);
 
@@ -80,12 +85,9 @@
     // Sem nás poslalo automatické přehrávání z předchozího dílu: spustíme video
     // a když se koukalo na celé obrazovce, vrátíme ji.
     const ap = consumeAutoplay();
-    if (ap && settings.autoplay) {
-      if (ap.fs && settings.keepFullscreen) enterPseudoFs();
-      autoPlay();
-    } else if (ap && ap.fs) {
-      windowFullscreen(false);
-    }
+    if (ap && ap.fs && settings.autoplay && settings.keepFullscreen) enterPseudoFs();
+    else releaseWindowFs();
+    if (ap && settings.autoplay) autoPlay();
   }
 
   // --- Nastavení (menu rozšíření) -----------------------------------------
@@ -225,8 +227,8 @@
 
   // Automatický přechod se nepovedl: zrušíme ho (a vrátíme okno z celé obrazovky).
   function clearAutoplay() {
-    const data = readAutoplay();
-    if (data && data.fs) windowFullscreen(false);
+    readAutoplay();
+    releaseWindowFs();
   }
 
   // --- Celá obrazovka po automatickém přechodu ----------------------------
@@ -234,6 +236,17 @@
   // 1) rozšíření přepne celé okno Chromu na celou obrazovku (background.js),
   // 2) přehrávač se roztáhne přes celé okno (třída pdd-fs-player).
   // Výsledek vypadá jako celá obrazovka; Esc ji ukončí a vrátí okno do původního stavu.
+
+  // Vrátí okno z celé obrazovky, jen když ji v této kartě zapnulo rozšíření.
+  // (Žádná zpráva navíc při běžném prohlížení.)
+  function releaseWindowFs() {
+    let mine = false;
+    try {
+      mine = !!sessionStorage.getItem(WINFS_KEY);
+      sessionStorage.removeItem(WINFS_KEY);
+    } catch (_) {}
+    if (mine) windowFullscreen(false);
+  }
 
   function windowFullscreen(on) {
     try {
@@ -252,14 +265,28 @@
     pseudoFs = true;
     player.classList.add('pdd-fs-player');
     document.documentElement.classList.add('pdd-pseudo-fs');
+    try {
+      sessionStorage.setItem(WINFS_KEY, '1');
+    } catch (_) {}
     windowFullscreen(true);
     document.addEventListener('keydown', onPseudoKey, true);
+    window.addEventListener('pagehide', onPseudoLeave);
     const hint = document.createElement('div');
     hint.id = 'prehrajto-dalsi-dil-fs-hint';
     hint.className = 'pdd-toast';
     hint.textContent = 'Celá obrazovka vrácena. Ukončíte ji klávesou Esc.';
     document.body.appendChild(hint);
     setTimeout(() => hint.remove(), 4000);
+  }
+
+  // Odchod ze stránky jinak než automatickým přechodem (zpět, odkaz, zavření karty):
+  // okno vrátíme hned, ať nezůstane na celé obrazovce.
+  function onPseudoLeave() {
+    let autoplayNext = false;
+    try {
+      autoplayNext = !!sessionStorage.getItem(AUTOPLAY_KEY);
+    } catch (_) {}
+    if (pseudoFs && !autoplayNext) releaseWindowFs();
   }
 
   function onPseudoKey(e) {
@@ -272,9 +299,10 @@
     document.querySelectorAll('.pdd-fs-player').forEach((el) => el.classList.remove('pdd-fs-player'));
     document.documentElement.classList.remove('pdd-pseudo-fs');
     document.removeEventListener('keydown', onPseudoKey, true);
+    window.removeEventListener('pagehide', onPseudoLeave);
     const hint = document.getElementById('prehrajto-dalsi-dil-fs-hint');
     if (hint) hint.remove();
-    windowFullscreen(false);
+    releaseWindowFs();
   }
 
   function findVideo() {
