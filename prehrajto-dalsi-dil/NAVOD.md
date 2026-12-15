@@ -21,6 +21,7 @@ Klikněte na ikonu rozšíření v liště Chromu. Otevře se menu s přepínač
 | ◀ Předchozí díl | zapnuto | zobrazí/schová tlačítko Předchozí díl |
 | Další díl ▶ | zapnuto | zobrazí/schová tlačítko Další díl |
 | Další film ▶ | zapnuto | zobrazí/schová tlačítko Další film (u filmů) |
+| ◀ Předchozí díl filmu | vypnuto | zobrazí/schová tlačítko Předchozí díl filmu (u filmů) |
 | Odkaz na video ↗ | zapnuto | zobrazí/schová tlačítko Odkaz na video |
 | Automaticky přehrát další díl | vypnuto | po skončení dílu přejde na další díl a sám ho spustí |
 | Vrátit celou obrazovku | zapnuto | když jste se dívali na celé obrazovce, další díl se na ni vrátí (jde zapnout jen s automatickým přehráváním, jinak je zašedlé) |
@@ -29,7 +30,8 @@ Změny se projeví hned, bez obnovení stránky, a pamatují si se (i po restart
 
 ## Použití
 Na stránce dílu seriálu jsou vpravo dole tlačítka **◀ Předchozí díl** a **Další díl ▶**,
-pod nimi tlačítko **Odkaz na video ↗**. U filmů je místo nich tlačítko **Další film ▶**.
+pod nimi tlačítko **Odkaz na video ↗**. U filmů je místo nich tlačítko **Další film ▶**
+(a když ho zapnete v menu, i **◀ Předchozí díl filmu**).
 Na celé obrazovce jsou tlačítka schovaná, aby nepřekážela.
 
 **Další díl ▶**
@@ -51,6 +53,12 @@ Na celé obrazovce jsou tlačítka schovaná, aby nepřekážela.
 - Vybere verzi ve stejném jazyce a od podobného uploadera.
 - Když další díl není (nebo má úplně jiný název, např. `Toy Story 3` vs. `Příběh hraček 4`),
   otevře vyhledávání s hláškou.
+
+**◀ Předchozí díl filmu** (zapíná se v menu, výchozí vypnuto)
+- Funguje stejně jako Předchozí díl u seriálů, jen u filmů: `Shrek 2` → `Shrek`, `Rocky III` → `Rocky II`.
+- 1. díl hledá i bez čísla (`Shrek 2` najde `Shrek (2001)`).
+- U 1. dílu (nebo filmu bez čísla) ukáže hlášku, že předchozí díl neexistuje. Když předchozí díl
+  na Přehraj.to není, ukáže hlášku a zůstane na stránce.
 
 **Automatické přehrání dalšího dílu** (zapíná se v menu)
 1. Když díl dohraje do konce, objeví se odpočet „Další díl (S01E03) se spustí za 5 s“

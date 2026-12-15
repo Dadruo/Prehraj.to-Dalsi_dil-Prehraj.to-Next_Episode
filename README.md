@@ -4,7 +4,7 @@
 
 # Přehraj.to – Další díl
 
-**Prehraj.to Next Episode** · Chrome extension · v1.4.1
+**Prehraj.to Next Episode** · Chrome extension · v1.5.0
 
 [🇨🇿 Česky](#-česky) · [🇬🇧 English](#-english)
 
@@ -14,7 +14,7 @@
 
 ## 🇨🇿 Česky
 
-Rozšíření do Chromu, které na **Přehraj.to** přidá tlačítka **◀ Předchozí díl**, **Další díl ▶**, **Další film ▶** a **Odkaz na video ↗**.
+Rozšíření do Chromu, které na **Přehraj.to** přidá tlačítka **◀ Předchozí díl**, **Další díl ▶**, **◀ Předchozí díl filmu**, **Další film ▶** a **Odkaz na video ↗**.
 Další díl najde samo, i přes konec série, a vybere verzi ve stejném jazyce a dabingu.
 Umí i **automaticky přehrát další díl**, když ten aktuální skončí. Vše se zapíná a vypíná v menu rozšíření.
 
@@ -36,13 +36,14 @@ Umí i **automaticky přehrát další díl**, když ten aktuální skončí. V�
 | **Další díl ▶** | Najde další díl. Když chybí, zkusí o jeden dál. Na konci série skočí na 1. díl další série. |
 | **◀ Předchozí díl** | Jde o díl zpět. U 1. dílu najde poslední díl předchozí série. |
 | **Další film ▶** | U filmů o více dílech najde další díl: `Shrek` → `Shrek 2`, `… část 1` → `… část 2`, `Rocky II` → `Rocky III`. |
+| **◀ Předchozí díl filmu** | U filmů o více dílech jde o díl zpět: `Shrek 2` → `Shrek`, `Rocky III` → `Rocky II`. Výchozí vypnuto, zapíná se v menu. |
 | **Odkaz na video ↗** | Otevře v nové kartě přímý odkaz na soubor videa (funguje i u filmů). |
 
 ### ⚙️ Menu
 
 Klikni na ikonu rozšíření v liště Chromu:
 
-- **Přepínače tlačítek**: Předchozí díl, Další díl, Další film, Odkaz na video. Změna se projeví hned.
+- **Přepínače tlačítek**: Předchozí díl, Další díl, Další film, Předchozí díl filmu (výchozí vypnuto), Odkaz na video. Změna se projeví hned.
 - **Automaticky přehrát další díl** (výchozí vypnuto): po skončení dílu odpočet 5 s (**Přehrát hned** / **Zrušit**), pak přejde na další díl a sám ho spustí. Když Chrome nepovolí zvuk, spustí video ztlumeně s tlačítkem **🔊 Zapnout zvuk**.
 - **Vrátit celou obrazovku** (výchozí zapnuto, jen s automatickým přehráváním): když ses díval na celé obrazovce, další díl se na ni vrátí. Ukončíš ji klávesou **Esc**.
 

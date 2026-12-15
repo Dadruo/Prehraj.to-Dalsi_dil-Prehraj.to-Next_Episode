@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Přehraj.to – Další díl",
-  "version": "1.4.1",
-  "description": "Přidá na Přehraj.to tlačítka Předchozí díl, Další díl, Další film a odkaz na video. Umí automaticky přehrát další díl.",
+  "version": "1.5.0",
+  "description": "Přidá na Přehraj.to tlačítka Předchozí díl, Další díl, Předchozí a Další film a odkaz na video. Umí automaticky přehrát další díl.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
