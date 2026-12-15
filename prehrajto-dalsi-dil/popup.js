@@ -3,7 +3,7 @@
 'use strict';
 
 // Výchozí nastavení (stejné jako v content.js).
-const DEFAULTS = { showPrev: true, showNext: true, showFilm: true, showLink: true, autoplay: false, keepFullscreen: true };
+const DEFAULTS = { showPrev: true, showNext: true, showFilm: true, showFilmPrev: false, showLink: true, autoplay: false, keepFullscreen: true };
 
 const inputs = document.querySelectorAll('input[data-key]');
 const status = document.getElementById('status');

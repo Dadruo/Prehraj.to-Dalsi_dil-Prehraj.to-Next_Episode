@@ -4,7 +4,7 @@
 
 # Přehraj.to – Další díl
 
-**Prehraj.to Next Episode** · Chrome extension · v1.4.1
+**Prehraj.to Next Episode** · Chrome extension · v1.5.0
 
 [🇨🇿 Česky](#-česky) · [🇬🇧 English](#-english)
 
@@ -14,7 +14,7 @@
 
 ## 🇨🇿 Česky
 
-Rozšíření do Chromu, které na **Přehraj.to** přidá tlačítka **◀ Předchozí díl**, **Další díl ▶**, **Další film ▶** a **Odkaz na video ↗**.
+Rozšíření do Chromu, které na **Přehraj.to** přidá tlačítka **◀ Předchozí díl**, **Další díl ▶**, **◀ Předchozí díl filmu**, **Další film ▶** a **Odkaz na video ↗**.
 Další díl najde samo, i přes konec série, a vybere verzi ve stejném jazyce a dabingu.
 Umí i **automaticky přehrát další díl**, když ten aktuální skončí. Vše se zapíná a vypíná v menu rozšíření.
 
@@ -36,13 +36,14 @@ Umí i **automaticky přehrát další díl**, když ten aktuální skončí. V�
 | **Další díl ▶** | Najde další díl. Když chybí, zkusí o jeden dál. Na konci série skočí na 1. díl další série. |
 | **◀ Předchozí díl** | Jde o díl zpět. U 1. dílu najde poslední díl předchozí série. |
 | **Další film ▶** | U filmů o více dílech najde další díl: `Shrek` → `Shrek 2`, `… část 1` → `… část 2`, `Rocky II` → `Rocky III`. |
+| **◀ Předchozí díl filmu** | U filmů o více dílech jde o díl zpět: `Shrek 2` → `Shrek`, `Rocky III` → `Rocky II`. Výchozí vypnuto, zapíná se v menu. |
 | **Odkaz na video ↗** | Otevře v nové kartě přímý odkaz na soubor videa (funguje i u filmů). |
 
 ### ⚙️ Menu
 
 Klikni na ikonu rozšíření v liště Chromu:
 
-- **Přepínače tlačítek**: Předchozí díl, Další díl, Další film, Odkaz na video. Změna se projeví hned.
+- **Přepínače tlačítek**: Předchozí díl, Další díl, Další film, Předchozí díl filmu (výchozí vypnuto), Odkaz na video. Změna se projeví hned.
 - **Automaticky přehrát další díl** (výchozí vypnuto): po skončení dílu odpočet 5 s (**Přehrát hned** / **Zrušit**), pak přejde na další díl a sám ho spustí. Když Chrome nepovolí zvuk, spustí video ztlumeně s tlačítkem **🔊 Zapnout zvuk**.
 - **Vrátit celou obrazovku** (výchozí zapnuto, jen s automatickým přehráváním): když ses díval na celé obrazovce, další díl se na ni vrátí. Ukončíš ji klávesou **Esc**.
 
@@ -60,7 +61,7 @@ Podrobný návod: [NAVOD.md](prehrajto-dalsi-dil/NAVOD.md)
 
 ## 🇬🇧 English
 
-A Chrome extension that adds **◀ Previous episode**, **Next episode ▶**, **Next movie ▶** and **Video link ↗** buttons to **Prehraj.to**.
+A Chrome extension that adds **◀ Previous episode**, **Next episode ▶**, **◀ Previous movie**, **Next movie ▶** and **Video link ↗** buttons to **Prehraj.to**.
 It finds the next episode on its own, even across seasons, and picks the upload with the same language and dubbing.
 It can also **autoplay the next episode** when the current one ends. Everything is switched on and off in the extension menu.
 
@@ -82,13 +83,14 @@ It can also **autoplay the next episode** when the current one ends. Everything 
 | **Next episode ▶** | Finds the next episode. If it's missing, tries one further. At the end of a season, jumps to episode 1 of the next season. |
 | **◀ Previous episode** | Goes one episode back. From episode 1, finds the last episode of the previous season. |
 | **Next movie ▶** | For multi-part movies, finds the next part: `Shrek` → `Shrek 2`, `… part 1` → `… part 2`, `Rocky II` → `Rocky III`. |
+| **◀ Previous movie** | For multi-part movies, goes one part back: `Shrek 2` → `Shrek`, `Rocky III` → `Rocky II`. Off by default, turn it on in the menu. |
 | **Video link ↗** | Opens the direct video file link in a new tab (works for movies too). |
 
 ### ⚙️ Menu
 
 Click the extension icon in the Chrome toolbar:
 
-- **Button toggles**: Previous episode, Next episode, Next movie, Video link. Changes apply instantly.
+- **Button toggles**: Previous episode, Next episode, Next movie, Previous movie (off by default), Video link. Changes apply instantly.
 - **Autoplay next episode** (off by default): when an episode ends, a 5 s countdown (**Play now** / **Cancel**), then it opens the next episode and starts it. If Chrome blocks sound, it starts muted with an **🔊 Unmute** button.
 - **Restore fullscreen** (on by default): if you were watching fullscreen, the next episode goes fullscreen again. Press **Esc** to leave.
 

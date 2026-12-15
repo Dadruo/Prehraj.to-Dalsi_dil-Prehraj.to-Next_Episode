@@ -1,12 +1,13 @@
 /*
  * Přehraj.to – Další díl
  * Na stránce videa přidá vpravo dole tlačítka „Předchozí díl“ a „Další díl“,
- * u filmů „Další film“ (další díl vícedílného filmu) a „Odkaz na video“.
+ * u filmů „Předchozí díl filmu“ a „Další film“ (díly vícedílného filmu) a „Odkaz na video“.
  * Která tlačítka jsou vidět a automatické přehrávání se nastavuje v menu rozšíření.
  *
  * Další díl:     E+1 -> E+2 (chybějící díl) -> další série E01 -> E02 -> vyhledávání s hláškou „není“
  * Předchozí díl: E-1 -> E-2 -> (u 1. dílu) poslední díl předchozí série -> hláška „není“
  * Další film:    stejný název s číslem o 1 vyšším (Shrek -> Shrek 2) -> vyhledávání s hláškou „není“
+ * Předchozí díl filmu: stejný název s číslem o 1 nižším (Shrek 2 -> Shrek) -> hláška „není“
  * Autoplay:      po skončení dílu odpočet 5 s, pak Další díl a na nové stránce se video samo spustí
  *                a když se koukalo na celé obrazovce, přehrávač se na ni vrátí (viz enterPseudoFs)
  *
@@ -26,7 +27,7 @@
   const COUNTDOWN_SECONDS = 5;
   const MIN_EPISODE_SECONDS = 120; // kratší videa (reklamy) autoplay nespouští
   // Výchozí nastavení (stejné jako v popup.js).
-  const DEFAULTS = { showPrev: true, showNext: true, showFilm: true, showLink: true, autoplay: false, keepFullscreen: true };
+  const DEFAULTS = { showPrev: true, showNext: true, showFilm: true, showFilmPrev: false, showLink: true, autoplay: false, keepFullscreen: true };
   const code = (s, e) => `S${P.pad(s)}E${P.pad(e)}`;
   const log = (...a) => console.log('[Další díl]', ...a);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -131,7 +132,7 @@
 
   function applySettings() {
     if (!ui) return;
-    const show = { prev: settings.showPrev, next: settings.showNext, film: settings.showFilm, link: settings.showLink };
+    const show = { prev: settings.showPrev, next: settings.showNext, film: settings.showFilm, filmPrev: settings.showFilmPrev, link: settings.showLink };
     for (const k of Object.keys(show)) if (ui[k]) ui[k].classList.toggle('pdd-off', !show[k]);
     if (ui.row) ui.row.classList.toggle('pdd-off', !ui.row.querySelector('.pdd-btn:not(.pdd-off)'));
     ui.box.classList.toggle('pdd-off', !ui.box.querySelector('.pdd-btn:not(.pdd-off)'));
@@ -402,8 +403,8 @@
   }
 
   function makeTask(dir) {
-    if (dir === 'film') {
-      const n = movie.number + 1;
+    if (dir === 'film' || dir === 'filmPrev') {
+      const n = dir === 'film' ? movie.number + 1 : movie.number - 1;
       return {
         dir,
         cur: {
@@ -414,7 +415,7 @@
           marker: movie.marker,
           roman: movie.roman
         },
-        queue: [{ type: 'film', number: n, queries: P.buildFilmQueries(movie, n), qi: 0 }],
+        queue: n >= 1 ? [{ type: 'film', number: n, queries: P.buildFilmQueries(movie, n), qi: 0 }] : [],
         tried: [],
         created: Date.now()
       };
@@ -519,6 +520,22 @@
       const n = c.number + 1;
       setNotice(`${n}. díl filmu „${c.series}“ na Přehraj.to není (nebo je pojmenovaný jinak).`, t);
       navigate(searchUrl(P.buildFilmQueries(c, n)[0]));
+      return;
+    }
+    if (t.dir === 'filmPrev') {
+      // Stejně jako předchozí díl seriálu: jen hláška, zůstáváme na stránce.
+      setNotice(
+        c.number <= 1
+          ? `„${c.series}“ je první díl filmu, předchozí neexistuje.`
+          : `${c.number - 1}. díl filmu „${c.series}“ na Přehraj.to není (nebo je pojmenovaný jinak).`,
+        t
+      );
+      removeStatus();
+      showPendingNotice();
+      if (ui) {
+        ui.busy = false;
+        setLabels();
+      }
       return;
     }
     if (t.dir === 'next') {
@@ -677,6 +694,7 @@
         state.prev = mk(row, 'pdd-prev', '<span class="pdd-arrow">◀</span><span class="pdd-main"></span><span class="pdd-sub"></span>', () => start('prev'));
         state.next = mk(row, 'pdd-next', '<span class="pdd-main"></span><span class="pdd-sub"></span><span class="pdd-arrow">▶</span>', () => start('next'));
       } else {
+        state.filmPrev = mk(row, 'pdd-prev pdd-film-prev', '<span class="pdd-arrow">◀</span><span class="pdd-main"></span><span class="pdd-sub"></span>', () => start('filmPrev'));
         state.film = mk(row, 'pdd-next pdd-film', '<span class="pdd-main"></span><span class="pdd-sub"></span><span class="pdd-arrow">▶</span>', () => start('film'));
       }
     }
@@ -724,6 +742,12 @@
       ui.film.querySelector('.pdd-sub').textContent = `${movie.number + 1}. díl`;
       ui.film.title = `${movie.series}: ${movie.number + 1}. díl filmu`;
     }
+    if (ui.filmPrev) {
+      const p = movie.number - 1;
+      ui.filmPrev.querySelector('.pdd-main').textContent = 'Předchozí díl filmu';
+      ui.filmPrev.querySelector('.pdd-sub').textContent = p >= 1 ? `${p}. díl` : '';
+      ui.filmPrev.title = p >= 1 ? `${movie.series}: ${p}. díl filmu` : `${movie.series}: toto je první díl`;
+    }
     if (!current) return;
     const { season: S, episode: E } = current;
     ui.prev.querySelector('.pdd-main').textContent = 'Předchozí díl';
@@ -741,7 +765,7 @@
   }
 
   function dirLabel(dir) {
-    return dir === 'film' ? 'další film' : dir === 'next' ? 'další díl' : 'předchozí díl';
+    return dir === 'film' ? 'další film' : dir === 'filmPrev' ? 'předchozí díl filmu' : dir === 'next' ? 'další díl' : 'předchozí díl';
   }
 
   function progress(t, step) {

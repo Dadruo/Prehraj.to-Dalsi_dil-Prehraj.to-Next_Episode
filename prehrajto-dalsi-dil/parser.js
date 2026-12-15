@@ -279,6 +279,8 @@
   function buildFilmQueries(movie, n) {
     const name = movie.series.toLowerCase();
     const q = [`${name} ${n}`];
+    // 1. díl bývá bez čísla („Shrek“), hledáme proto nejdřív samotný název.
+    if (n === 1) q.unshift(name);
     if (movie.marker) q.push(`${name} ${movie.marker.toLowerCase()} ${n}`);
     if (movie.roman && ROMAN_OUT[n]) q.push(`${name} ${ROMAN_OUT[n].toLowerCase()}`);
     return q;
