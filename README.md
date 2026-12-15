@@ -61,7 +61,7 @@ Podrobný návod: [NAVOD.md](prehrajto-dalsi-dil/NAVOD.md)
 
 ## 🇬🇧 English
 
-A Chrome extension that adds **◀ Previous episode**, **Next episode ▶**, **Next movie ▶** and **Video link ↗** buttons to **Prehraj.to**.
+A Chrome extension that adds **◀ Previous episode**, **Next episode ▶**, **◀ Previous movie**, **Next movie ▶** and **Video link ↗** buttons to **Prehraj.to**.
 It finds the next episode on its own, even across seasons, and picks the upload with the same language and dubbing.
 It can also **autoplay the next episode** when the current one ends. Everything is switched on and off in the extension menu.
 
@@ -83,13 +83,14 @@ It can also **autoplay the next episode** when the current one ends. Everything 
 | **Next episode ▶** | Finds the next episode. If it's missing, tries one further. At the end of a season, jumps to episode 1 of the next season. |
 | **◀ Previous episode** | Goes one episode back. From episode 1, finds the last episode of the previous season. |
 | **Next movie ▶** | For multi-part movies, finds the next part: `Shrek` → `Shrek 2`, `… part 1` → `… part 2`, `Rocky II` → `Rocky III`. |
+| **◀ Previous movie** | For multi-part movies, goes one part back: `Shrek 2` → `Shrek`, `Rocky III` → `Rocky II`. Off by default, turn it on in the menu. |
 | **Video link ↗** | Opens the direct video file link in a new tab (works for movies too). |
 
 ### ⚙️ Menu
 
 Click the extension icon in the Chrome toolbar:
 
-- **Button toggles**: Previous episode, Next episode, Next movie, Video link. Changes apply instantly.
+- **Button toggles**: Previous episode, Next episode, Next movie, Previous movie (off by default), Video link. Changes apply instantly.
 - **Autoplay next episode** (off by default): when an episode ends, a 5 s countdown (**Play now** / **Cancel**), then it opens the next episode and starts it. If Chrome blocks sound, it starts muted with an **🔊 Unmute** button.
 - **Restore fullscreen** (on by default): if you were watching fullscreen, the next episode goes fullscreen again. Press **Esc** to leave.
 
